@@ -1,8 +1,7 @@
 // This service handles the Google API and Identity Services initialization and authentication.
 // IMPORTANT: For production, you must provide GOOGLE_API_KEY and GOOGLE_CLIENT_ID as environment variables.
-// For local development, you can paste them into the constants below.
-const API_KEY = process.env.GOOGLE_API_KEY || 'AIzaSyDBkNFmM1jAiEsup_qRSe5mvqp--p_aO3w';
-const CLIENT_ID = process.env.GOOGLE_CLIENT_ID || 'YOUR_GOOGLE_CLIENT_ID_GOES_HERE';
+const API_KEY = process.env.GOOGLE_API_KEY;
+const CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 
 const SCOPES = 'https://www.googleapis.com/auth/spreadsheets';
 
@@ -30,8 +29,8 @@ const loadScript = (src: string): Promise<void> => {
 
 export const initGoogleClient = async () => {
     // Gracefully disable the feature if the API key or Client ID are missing or incomplete.
-    if (!API_KEY || !CLIENT_ID || CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_GOES_HERE') {
-        console.warn("Google API Key or Client ID is missing/incomplete. Google Sheets sync is disabled.");
+    if (!API_KEY || !CLIENT_ID) {
+        console.warn("Google API Key or Client ID is missing. Google Sheets sync is disabled.");
         return { gapiLoaded: false, gisLoaded: false, disabled: true };
     }
 
